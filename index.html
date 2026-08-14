@@ -2,71 +2,85 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VELMONT — Mediterranean Essentials</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f0e7;color:#211f1b}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d8d0c3;background:#f5f0e7;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;letter-spacing:5px;font-weight:700}.cart{border:1px solid #211f1b;padding:10px 16px;border-radius:2px;background:none;cursor:pointer}
-.hero{padding:75px 7%;text-align:center;max-width:1000px;margin:auto}.hero h1{font-family:Georgia,serif;font-size:clamp(42px,8vw,78px);margin:10px 0}.hero p{font-size:17px;color:#625d54}.btn{display:inline-block;margin-top:20px;padding:13px 25px;background:#211f1b;color:#fff;text-decoration:none;border:0;cursor:pointer}
-section{padding:30px 7%;max-width:1200px;margin:auto}h2{font-family:Georgia,serif;font-size:30px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}.product{background:#fff;border:1px solid #ddd5c9;padding:14px}.photo{height:250px;background:linear-gradient(135deg,#ded5c7,#f3eee6);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:22px;color:#6a6257}.product h3{margin:14px 0 6px}.price{font-weight:bold}.product button{width:100%;margin-top:12px;padding:11px;background:#211f1b;color:white;border:0;cursor:pointer}
-form{background:#fff;padding:22px;border:1px solid #ddd5c9;max-width:650px}input,textarea{width:100%;padding:13px;margin:7px 0 12px;border:1px solid #cfc6b8;background:#faf8f4}footer{text-align:center;padding:35px;color:#71695f}
-#msg{margin-top:12px;font-weight:bold}
+:root{--bg:#f4f0e7;--card:#fbf9f4;--ink:#1f1d1a;--muted:#6d685f;--line:#d8d1c5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Arabic",sans-serif}
+header{position:sticky;top:0;z-index:10;background:rgba(244,240,231,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:18px 6%}
+.logo{font-family:Georgia,serif;font-size:28px;letter-spacing:5px;font-weight:700}
+.cart-btn{background:transparent;border:1px solid var(--ink);padding:11px 18px;cursor:pointer;font-size:15px}
+.hero{text-align:center;padding:90px 20px 110px}.eyebrow{font-size:18px;letter-spacing:2px;color:var(--muted);margin-bottom:28px}
+h1{font-family:Georgia,serif;font-size:clamp(54px,13vw,110px);letter-spacing:3px;margin:0 0 22px}
+.tagline{font-family:Georgia,serif;font-size:22px;color:#555047}.hero-btn{display:inline-block;margin-top:35px;background:var(--ink);color:#fff;text-decoration:none;padding:16px 30px}
+section{padding:60px 6%;max-width:1100px;margin:auto}.section-title{font-family:Georgia,serif;font-size:48px;margin-bottom:35px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.product{background:var(--card);border:1px solid var(--line);padding:18px}.product-img{height:260px;background:#e9e3d8;display:flex;align-items:center;justify-content:center;color:#777065;font-family:Georgia,serif;font-size:25px;margin-bottom:20px}
+.product h3{font-family:Georgia,serif;font-size:22px;margin:8px 0}.product p{color:var(--muted);margin:6px 0 14px}.price{font-weight:bold;font-size:18px;margin-bottom:15px}
+.add,.send{width:100%;padding:13px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;font-size:15px}
+.order{background:#e9e3d8;max-width:700px;margin:30px auto 0;padding:28px;border:1px solid var(--line)}
+.order-row{display:flex;justify-content:space-between;gap:15px;padding:9px 0;border-bottom:1px solid var(--line)}.total{font-size:20px;font-weight:bold;margin-top:18px}
+input{width:100%;padding:14px;margin-top:10px;margin-bottom:12px;border:1px solid #bbb3a7;background:#fffdf8;font-size:15px}
+.send{margin-top:8px}.empty{color:var(--muted);padding:10px 0}
+footer{text-align:center;padding:40px 20px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:600px){header{padding:15px 5%}.logo{font-size:22px}.hero{padding:70px 18px 85px}.section-title{font-size:38px}.product-img{height:220px}}
 </style>
 </head>
 <body>
-<header><div class="logo">VELMONT</div><button class="cart" onclick="scrollToCart()">السلة (<span id="count">0</span>)</button></header>
+<header><div class="logo">VELMONT</div><button class="cart-btn" onclick="document.getElementById('order').scrollIntoView()">السلة (<span id="cartCount">0</span>)</button></header>
 
-<div class="hero">
-  <p>THE MEDITERRANEAN EDIT</p>
-  <h1>VELMONT</h1>
-  <p>قطع بسيطة، راقية، بروح متوسطية.</p>
-  <a class="btn" href="#shop">اكتشف المجموعة</a>
-</div>
+<section class="hero">
+<div class="eyebrow">THE MEDITERRANEAN EDIT</div>
+<h1>VELMONT</h1>
+<div class="tagline">قطع بسيطة، راقية، بروح متوسطية.</div>
+<a class="hero-btn" href="#collection">اكتشف المجموعة</a>
+</section>
 
-<section id="shop">
-<h2>المجموعة</h2>
+<section id="collection">
+<h2 class="section-title">المجموعة</h2>
 <div class="products">
-  <article class="product"><div class="photo">VELMONT POLO</div><h3>Classic Polo</h3><div class="price">3,500 دج</div><button onclick="add('Classic Polo',3500)">أضف للسلة</button></article>
-  <article class="product"><div class="photo">VELMONT TEE</div><h3>Essential T-Shirt</h3><div class="price">2,800 دج</div><button onclick="add('Essential T-Shirt',2800)">أضف للسلة</button></article>
-  <article class="product"><div class="photo">VELMONT SHIRT</div><h3>Mediterranean Shirt</h3><div class="price">4,200 دج</div><button onclick="add('Mediterranean Shirt',4200)">أضف للسلة</button></article>
-  <article class="product"><div class="photo">VELMONT CAP</div><h3>Classic Cap</h3><div class="price">1,800 دج</div><button onclick="add('Classic Cap',1800)">أضف للسلة</button></article>
+<article class="product"><div class="product-img">VELMONT POLO</div><h3>VELMONT POLO</h3><p>Classic Polo</p><div class="price">3,500 دج</div><button class="add" onclick="addToCart('VELMONT POLO',3500)">أضف للسلة</button></article>
+<article class="product"><div class="product-img">VELMONT TEE</div><h3>VELMONT TEE</h3><p>Essential T-Shirt</p><div class="price">2,800 دج</div><button class="add" onclick="addToCart('VELMONT TEE',2800)">أضف للسلة</button></article>
+<article class="product"><div class="product-img">VELMONT SHIRT</div><h3>VELMONT SHIRT</h3><p>Mediterranean Shirt</p><div class="price">4,200 دج</div><button class="add" onclick="addToCart('VELMONT SHIRT',4200)">أضف للسلة</button></article>
+<article class="product"><div class="product-img">VELMONT CAP</div><h3>VELMONT CAP</h3><p>Classic Cap</p><div class="price">1,800 دج</div><button class="add" onclick="addToCart('VELMONT CAP',1800)">أضف للسلة</button></article>
 </div>
 </section>
 
-<section id="cart">
-<h2>طلبك</h2>
-<div id="items">السلة فارغة.</div>
-<p><strong>المجموع: <span id="total">0</span> دج</strong></p>
-<form onsubmit="sendOrder(event)">
-<h3>معلومات التوصيل</h3>
-<input id="name" required placeholder="الاسم واللقب">
-<input id="phone" required placeholder="رقم الهاتف">
-<input id="wilaya" required placeholder="الولاية">
-<textarea id="address" required placeholder="العنوان"></textarea>
-<button class="btn" type="submit">إرسال الطلب</button>
-<div id="msg"></div>
-</form>
+<section id="order">
+<h2 class="section-title">طلبك</h2>
+<div class="order">
+<div id="cartItems" class="empty">السلة فارغة.</div>
+<div class="total">المجموع: <span id="total">0</span> دج</div>
+<h3 style="margin-top:30px">معلومات التوصيل</h3>
+<input id="name" placeholder="الاسم واللقب"><input id="phone" type="tel" placeholder="رقم الهاتف"><input id="address" placeholder="الولاية / العنوان">
+<button class="send" onclick="sendOrder()">إرسال الطلب</button>
+</div>
 </section>
 
 <footer>© 2026 VELMONT — Mediterranean Essentials</footer>
 
 <script>
-let cart=[];
-function add(name,price){cart.push({name,price});render()}
+let cart=JSON.parse(localStorage.getItem("velmontCart")||"[]");
+function save(){localStorage.setItem("velmontCart",JSON.stringify(cart));render()}
+function addToCart(name,price){let x=cart.find(i=>i.name===name);x?x.qty++:cart.push({name,price,qty:1});save();document.getElementById("order").scrollIntoView({behavior:"smooth"})}
+function removeItem(i){cart.splice(i,1);save()}
 function render(){
- document.getElementById('count').textContent=cart.length;
- document.getElementById('items').innerHTML=cart.length?cart.map((x,i)=>`${i+1}. ${x.name} — ${x.price} دج`).join('<br>'):'السلة فارغة.';
- document.getElementById('total').textContent=cart.reduce((s,x)=>s+x.price,0);
+ let box=document.getElementById("cartItems"),total=0,count=0;
+ if(!cart.length) box.innerHTML="السلة فارغة.";
+ else box.innerHTML=cart.map((x,i)=>{total+=x.price*x.qty;count+=x.qty;return `<div class="order-row"><span>${x.name} × ${x.qty}</span><span>${(x.price*x.qty).toLocaleString('fr-FR')} دج <button onclick="removeItem(${i})" style="border:0;background:none;cursor:pointer">✕</button></span></div>`}).join("");
+ document.getElementById("total").textContent=total.toLocaleString("fr-FR");document.getElementById("cartCount").textContent=count;
 }
-function scrollToCart(){document.getElementById('cart').scrollIntoView({behavior:'smooth'})}
-function sendOrder(e){
- e.preventDefault();
- if(!cart.length){document.getElementById('msg').textContent='أضف منتجًا أولاً.';return}
- const text=`طلب VELMONT%0Aالاسم: ${encodeURIComponent(document.getElementById('name').value)}%0Aالهاتف: ${encodeURIComponent(document.getElementById('phone').value)}%0Aالولاية: ${encodeURIComponent(document.getElementById('wilaya').value)}%0Aالعنوان: ${encodeURIComponent(document.getElementById('address').value)}%0Aالمنتجات: ${encodeURIComponent(cart.map(x=>x.name).join(', '))}%0Aالمجموع: ${cart.reduce((s,x)=>s+x.price,0)} دج`;
- // بدّل الرقم برقم واتساب المتجر
- window.open('https://wa.me/213000000000?text='+text,'_blank');
+function sendOrder(){
+ if(!cart.length){alert("أضف منتجًا إلى السلة أولاً.");return}
+ let n=document.getElementById("name").value.trim(),p=document.getElementById("phone").value.trim(),a=document.getElementById("address").value.trim();
+ if(!n||!p||!a){alert("من فضلك أكمل معلومات التوصيل.");return}
+ let msg="طلب جديد من VELMONT%0A%0A";
+ cart.forEach(x=>msg+=encodeURIComponent(x.name)+" × "+x.qty+" — "+(x.price*x.qty)+" DA%0A");
+ let t=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ msg+="%0Aالمجموع: "+t+" DA%0Aالاسم: "+encodeURIComponent(n)+"%0Aالهاتف: "+encodeURIComponent(p)+"%0Aالعنوان: "+encodeURIComponent(a);
+ const whatsappNumber="213773841358";
+ window.open("https://wa.me/"+whatsappNumber+"?text="+msg,"_blank");
 }
 render();
 </script>
